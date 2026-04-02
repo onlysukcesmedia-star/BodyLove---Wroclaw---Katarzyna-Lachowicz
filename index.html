@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreatywny Projekt Piękna - BodyLove®</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Maven+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for layout & base styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --pink-light: #fff0f5;
+            --pink-accent: #ff69b4;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            font-family: 'Maven Pro', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffffff 100%);
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .sora-font {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.1);
+        }
+
+        /* Animacja migania dla przycisku */
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .animate-blink {
+            animation: blink 1.5s infinite ease-in-out;
+        }
+
+        /* Ukrycie paska przewijania dla karuzeli */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animacja pętli opinii */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .scrolling-wrapper {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+
+        .profile-ring {
+            position: relative;
+            padding: 2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .active-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 14px;
+            height: 14px;
+            background: #4ade80;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        /* Stylizacja FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-item.active .faq-content {
+            max-height: 400px;
+        }
+        .faq-item.active svg {
+            transform: rotate(180deg);
+        }
+
+        /* Poprawka wyświetlania zdjęć metamorfoz w całości */
+        .metamorphosis-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            background-color: #fff0f5; 
+        }
+
+        /* Nowe style dla Popup Notification */
+        #notification-popup {
+            transition: all 0.5s ease-in-out;
+            transform: translateY(150%);
+            z-index: 9999;
+        }
+        #notification-popup.show {
+            transform: translateY(0);
+        }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '27211573261764330');
+    fbq('track', 'PageView');
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Pasek promocji na górze -->
+    <div class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-pink-100 py-2 px-4 flex flex-col items-center justify-center text-center">
+        <p class="text-sm font-semibold text-gray-800 mb-1">
+            Limitowana oferta dla 21 pierwszych Kobiet ze Wrocławia i okolic!
+        </p>
+        <a href="#kontakt" class="animate-blink bg-red-600 text-white px-6 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+            Odbierz promocję
+        </a>
+    </div>
+
+    <!-- SEKCJA POWITALNA (HERO) -->
+    <section class="min-h-screen flex flex-col items-center justify-center pt-24 pb-12 px-6 text-center relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+
+        <div class="relative mb-6">
+            <div class="profile-ring w-24 h-24 mx-auto">
+                <img src="https://imgur.com/oDPABzC.png" alt="Katarzyna Lachowicz" class="w-full h-full rounded-full object-cover border-2 border-white">
+                <div class="active-dot"></div>
+            </div>
+            <p class="mt-4 font-bold text-gray-800 sora-font tracking-tight">Kreatywny Projekt Piękna - Katarzyna Lachowicz</p>
+        </div>
+
+        <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight sora-font">
+            MODELOWANIE SYLWETKI <br> <span class="text-pink-500">BodyLove®</span>
+        </h1>
+        
+        <div class="glass-card p-6 mb-6">
+            <p class="text-xl md:text-2xl font-bold text-gray-800">Płaski Brzuch - 12/25 cm w obwodach ciała po 1-szym zabiegu!</p>
+            <p class="text-lg text-pink-600 font-medium mt-2">Z Twoją metamorfozą zdążymy do lata 2026!</p>
+        </div>
+
+        <div class="mb-8">
+            <p class="text-sm text-gray-600 mb-3">Pomogliśmy ponad 145+ Kobietom ze Wrocławia i okolic 👇</p>
+            <div class="flex justify-center -space-x-3 overflow-hidden">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/0TfN0lO.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/10oqnhg.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/IVFPXRn.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/mLd6pfC.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-white" src="https://imgur.com/xCAqDdT.png" alt="Klientka">
+                <div class="h-10 w-10 rounded-full bg-pink-500 ring-2 ring-white flex items-center justify-center text-white text-xs font-bold">+140</div>
+            </div>
+        </div>
+
+        <a href="#kontakt" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg transition-all transform hover:scale-105 sora-font uppercase">
+            ZAREZERWUJ MIEJSCE NA LIŚCIE
+        </a>
+    </section>
+
+    <!-- KARUZELA METAMORFOZ -->
+    <section class="py-16 bg-white/50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-2xl font-bold text-center mb-2 sora-font">Efekty metamorfozy moich klientek 👇</h2>
+            <p class="text-center text-gray-500 text-sm mb-8 italic">Przesuń w lewo aby zobaczyć wszystkie efekty w całości</p>
+            
+            <div class="flex overflow-x-auto no-scrollbar gap-6 pb-8 snap-x snap-mandatory">
+                
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/7b4GmL3.png" alt="Metamorfoza Katarzyny">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Katarzyna, 43 lat</p>
+                        <p class="text-sm text-pink-600">Spektakularna redukcja obwodów brzucha</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/8QUSLYz.png" alt="Metamorfoza Weroniki">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Weronika, 29 lat</p>
+                        <p class="text-sm text-pink-600">Wymodelowana talia i wygładzona skóra</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/IhFel1H.png" alt="Metamorfoza Barbary">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Barbara, 36 lat</p>
+                        <p class="text-sm text-pink-600">Widoczne wysmuklenie i poprawa jędrności</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/wBXz2Z5.png" alt="Metamorfoza Moniki">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Monika, 25 lat</p>
+                        <p class="text-sm text-pink-600">Jędrne ciało bez śladu cellulitu</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/IXnMhqU.png" alt="Metamorfoza Iwony">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Iwona, 57 lat</p>
+                        <p class="text-sm text-pink-600">Rewitalizacja i drenaż limfatyczny</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/lPFF8FM.png" alt="Metamorfoza Izy">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Iza, 27 lat</p>
+                        <p class="text-sm text-pink-600">Błyskawiczny efekt płaskiego brzucha</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/N2J5UOK.png" alt="Metamorfoza Eweliny">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Ewelina, 32 lat</p>
+                        <p class="text-sm text-pink-600">Intensywne modelowanie sylwetki</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/BDEBcpK.png" alt="Metamorfoza Angeliki">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Angelika, 39 lat</p>
+                        <p class="text-sm text-pink-600">Usunięcie zastojów wody i obrzęków</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/czEAVRr.png" alt="Metamorfoza Ewy">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Ewa, 48 lat</p>
+                        <p class="text-sm text-pink-600">Efekt wyszczuplenia bez ćwiczeń</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] snap-center glass-card overflow-hidden metamorphosis-card">
+                    <img src="https://imgur.com/vDazQpE.png" alt="Metamorfoza Sary">
+                    <div class="p-4 text-center">
+                        <p class="font-bold text-gray-800">Sara, 23 lat</p>
+                        <p class="text-sm text-pink-600">Lekkość i konturowanie figury</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PĘTLA Z OPINIAMI -->
+    <section class="py-12 overflow-hidden bg-pink-50/30">
+        <p class="text-center text-sm font-semibold text-gray-600 mb-6 px-6">
+            Specjalizuję się w modelowaniu sylwetki od lat i pomogłam już setkom Kobiet ze Wrocławia
+        </p>
+        <div class="scrolling-wrapper">
+            <div class="flex gap-6 px-3">
+                <div class="w-72 glass-card p-6 shrink-0">
+                    <p class="text-sm text-gray-700 italic">"Nigdy nie wierzyłam w odchudzanie na leżąco, a tu nagle -8cm po pierwszym razie! Brzuch wygląda o niebo lepiej."</p>
+                    <p class="mt-4 font-bold text-pink-600 text-sm">Anna, Wrocław</p>
+                </div>
+                <div class="w-72 glass-card p-6 shrink-0">
+                    <p class="text-sm text-gray-700 italic">"Zabiegi u Pani Kasii to magia. Cellulit niemal zniknął, a nogi są w końcu lekkie. Polecam!"</p>
+                    <p class="mt-4 font-bold text-pink-600 text-sm">Marta, Wrocław</p>
+                </div>
+                <div class="w-72 glass-card p-6 shrink-0">
+                    <p class="text-sm text-gray-700 italic">"BodyLove to strzał w dziesiątkę. Straciłam 12cm w obwodach, czuję się świetnie."</p>
+                    <p class="mt-4 font-bold text-pink-600 text-sm">Ewa, Wrocław</p>
+                </div>
+                <div class="w-72 glass-card p-6 shrink-0">
+                    <p class="text-sm text-gray-700 italic">"Super efekty! Brzuch po ciąży w końcu wraca do formy."</p>
+                    <p class="mt-4 font-bold text-pink-600 text-sm">Iga, Wrocław</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA PROBLEMU -->
+    <section class="py-16 px-6">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold mb-8 sora-font text-center">Próbowałaś już różnych metod, jednak żadna nie pomogła...</h2>
+            <div class="space-y-4">
+                <div class="flex items-center gap-4 glass-card p-4">
+                    <span class="text-red-400 text-2xl">✕</span>
+                    <p class="text-gray-700">Ciężkie i monotonne treningi</p>
+                </div>
+                <div class="flex items-center gap-4 glass-card p-4">
+                    <span class="text-red-400 text-2xl">✕</span>
+                    <p class="text-gray-700">Drastyczne diety i głodówki</p>
+                </div>
+                <div class="flex items-center gap-4 glass-card p-4">
+                    <span class="text-red-400 text-2xl">✕</span>
+                    <p class="text-gray-700">Wydane setki złotych na nieskuteczne zabiegi</p>
+                </div>
+                <div class="flex items-center gap-4 glass-card p-4">
+                    <span class="text-red-400 text-2xl">✕</span>
+                    <p class="text-gray-700">A jak już się udało to efekt JOJO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOWA SEKCJA: DOSKONALE CIĘ ROZUMIEM -->
+    <section class="py-16 px-6 bg-pink-50/20">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl font-extrabold mb-6 sora-font text-gray-900 uppercase">DOSKONALE CIĘ ROZUMIEM!</h2>
+            <p class="text-lg text-gray-700 mb-10 leading-relaxed">
+                Większość moich podopiecznych zmagała się z tymi samymi problemami. Możesz być spokojna. Mam rozwiązanie, dzięki któremu efekty zobaczysz po pierwszej wizycie.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                <div class="flex items-center gap-3 glass-card p-4 border-l-4 border-l-green-500">
+                    <span class="text-green-500 font-bold text-xl">✔</span>
+                    <p class="text-sm font-semibold text-gray-800">redukcja naturalnie -12/25 cm (1. wizyta)</p>
+                </div>
+                <div class="flex items-center gap-3 glass-card p-4 border-l-4 border-l-green-500">
+                    <span class="text-green-500 font-bold text-xl">✔</span>
+                    <p class="text-sm font-semibold text-gray-800">brak efektu jo-jo</p>
+                </div>
+                <div class="flex items-center gap-3 glass-card p-4 border-l-4 border-l-green-500">
+                    <span class="text-green-500 font-bold text-xl">✔</span>
+                    <p class="text-sm font-semibold text-gray-800">koniec z zastojami limfatycznymi</p>
+                </div>
+                <div class="flex items-center gap-3 glass-card p-4 border-l-4 border-l-green-500">
+                    <span class="text-green-500 font-bold text-xl">✔</span>
+                    <p class="text-sm font-semibold text-gray-800">lepsze wyniki badań i energia</p>
+                </div>
+                <div class="flex items-center gap-3 glass-card p-4 border-l-4 border-l-green-500">
+                    <span class="text-green-500 font-bold text-xl">✔</span>
+                    <p class="text-sm font-semibold text-gray-800">jędrna skóra i redukcja cellulitu</p>
+                </div>
+                <div class="flex items-center gap-3 glass-card p-4 border-l-4 border-l-green-500">
+                    <span class="text-green-500 font-bold text-xl">✔</span>
+                    <p class="text-sm font-semibold text-gray-800">znacząca poprawa jakości snu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA O ZABIEGU -->
+    <section class="py-16 px-6 bg-white/80">
+        <div class="max-w-2xl mx-auto glass-card p-8 border-pink-200">
+            <h2 class="text-3xl font-bold mb-6 sora-font text-pink-600">BodyLove®</h2>
+            <p class="text-gray-700 mb-6 leading-relaxed">
+                Znany również jako <strong>"odchudzanie na leżąco"</strong>, to niezwykle intensywny zabieg modelujący sylwetkę polegający na liftingu całego ciała i redukcji obwodów.
+            </p>
+            <div class="grid gap-6">
+                <div>
+                    <h3 class="font-bold text-pink-500 mb-1">Woda (70-90% efektu)</h3>
+                    <p class="text-sm text-gray-600 italic">Pozbywasz się zastoinowej wody i limfy. Efekt drenażu jest widoczny natychmiast.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-pink-500 mb-1">Toksyny</h3>
+                    <p class="text-sm text-gray-600 italic">Przyspieszamy transport produktów przemiany materii do węzłów chłonnych.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-pink-500 mb-1">Redukcja Tłuszczu</h3>
+                    <p class="text-sm text-gray-600 italic">Tkanki tłuszczowe są "rozmiękczane" w newralgicznych miejscach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOWA SEKCJA DOSTĘPNOŚCI MIEJSC -->
+    <section class="py-12 px-6">
+        <div class="max-w-lg mx-auto text-center glass-card p-8 border-pink-300">
+            <p class="text-gray-800 font-bold text-lg sora-font leading-tight mb-2">12 z 21 Pań zarezerwowało już swoje miejsce</p>
+            <p class="text-red-600 font-extrabold text-2xl sora-font mb-8 uppercase tracking-tight">ZOSTAŁO TYLKO 9 MIEJSC !</p>
+            
+            <a href="#leadForm" class="inline-block bg-pink-500 hover:bg-pink-600 text-white font-extrabold py-5 px-10 rounded-xl shadow-lg transition-all transform hover:scale-105 sora-font text-xl uppercase tracking-widest animate-blink">
+                ZAREZERWUJ MIEJSCE NA LIŚCIE
+            </a>
+        </div>
+    </section>
+
+    <!-- FORMULARZ KONTAKTOWY -->
+    <section id="kontakt" class="py-12 px-6 relative">
+        <div class="max-w-lg mx-auto glass-card p-8 border-pink-300">
+            <h2 class="text-xl font-bold mb-4 sora-font text-center">Chcesz wymodelować sylwetkę już teraz?</h2>
+            <p class="text-center text-gray-600 text-sm mb-8">Wypełnij formularz. Zadzwonię do Ciebie w ciągu 24 godzin.</p>
+            
+            <form id="leadForm" class="space-y-6">
+                <div>
+                    <input type="text" id="name" name="name" placeholder="Imię" required class="w-full p-4 rounded-xl bg-white/50 border border-gray-200 focus:bg-white transition-all">
+                </div>
+                <div>
+                    <input type="tel" id="phone" name="phone" placeholder="Aktualny numer telefonu" required class="w-full p-4 rounded-xl bg-white/50 border border-gray-200 focus:bg-white transition-all">
+                </div>
+                <div>
+                    <input type="email" id="email" name="email" placeholder="Aktualny e-mail" required class="w-full p-4 rounded-xl bg-white/50 border border-gray-200 focus:bg-white transition-all">
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="privacy" required class="mt-1 w-5 h-5 accent-pink-500">
+                    <label for="privacy" class="text-xs text-gray-500">
+                        Zgadzam się na przetwarzanie moich danych zgodnie z 
+                        <a href="https://onlysukcesmedia.pl/polityka-prywatnosci" class="text-pink-600 underline">polityką prywatności</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-extrabold py-5 rounded-xl shadow-lg transition-all sora-font text-xl uppercase tracking-widest">
+                    ZAREZERWUJ MIEJSCE NA LIŚCIE
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SEKCJA FAQ -->
+    <section class="py-16 px-6">
+        <h2 class="text-2xl font-bold text-center mb-10 sora-font">Najczęstsze pytania</h2>
+        <div class="max-w-2xl mx-auto space-y-4">
+            <div class="faq-item glass-card overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center">
+                    <span class="font-semibold text-gray-800">Czy zabieg jest bolesny?</span>
+                    <svg class="w-5 h-5 text-pink-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-content bg-white/30 px-6">
+                    <p class="pb-6 text-sm text-gray-600">Zabieg BodyLove® jest całkowicie bezbolesny i nieinwazyjny. To chwila relaksu, podczas której Twój organizm stymulowany jest do spalania zbędnych kilogramów i usuwania toksyn.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-card overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center">
+                    <span class="font-semibold text-gray-800">Kiedy będzie widoczny pierwszy efekt?</span>
+                    <svg class="w-5 h-5 text-pink-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-content bg-white/30 px-6">
+                    <p class="pb-6 text-sm text-gray-600">Pierwsze efekty w postaci redukcji obwodów (nawet -5/10 cm) są widoczne bezpośrednio po zabiegu. Najlepsze i trwałe rezultaty stabilizują się po około 4 tygodniach regularnych sesji.</p>
+                </div>
+            </div>
+            <div class="faq-item glass-card overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center">
+                    <span class="font-semibold text-gray-800">Jakie są przeciwwskazania?</span>
+                    <svg class="w-5 h-5 text-pink-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-content bg-white/30 px-6">
+                    <p class="pb-6 text-sm text-gray-600">BodyLove® to zabieg manualny z wykorzystaniem specjalistycznych narzędzi i bańki próżniowej. Głównymi przeciwwskazaniami są ostre stany zapalne, choroby nowotworowe oraz ciąża.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA O NAS -->
+    <section class="py-20 px-6 bg-pink-50/50">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <img src="https://imgur.com/oDPABzC.png" alt="Katarzyna Lachowicz - BodyLove" class="rounded-3xl shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500">
+            </div>
+            <div class="w-full md:w-1/2 text-left">
+                <h2 class="text-3xl font-bold mb-6 sora-font">O nas</h2>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Jesteśmy zespołem specjalistów dedykowanych wydobywaniu naturalnego piękna z każdej kobiety. Nasze podejście łączy pasję do zdrowego stylu życia z najnowocześniejszymi technologiami modelowania sylwetki.
+                </p>
+                <div class="flex gap-8 mb-8">
+                    <div>
+                        <p class="text-4xl font-bold text-pink-500" id="counter">0</p>
+                        <p class="text-xs uppercase text-gray-500 font-bold">Metamorfoz</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl font-bold text-pink-500">100%</p>
+                        <p class="text-xs uppercase text-gray-500 font-bold">Pasji</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-sm text-gray-600 italic">
+                    <p>📍 ul. Niedźwiedzia 4ac, Wrocław</p>
+                    <p>📞 +48 538 535 258</p>
+                    <p>✉️ kreatywnyprojektpiekna@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="py-12 bg-white border-t border-pink-100 text-center">
+        <div class="flex justify-center gap-6 mb-8">
+            <a href="https://www.instagram.com/katarzyna.lachowicz_bodylove/" class="w-10 h-10 flex items-center justify-center bg-pink-100 rounded-full hover:bg-pink-200 transition-colors text-pink-600 font-bold">IG</a>
+            <a href="https://www.facebook.com/profile.php?id=61583990182773" class="w-10 h-10 flex items-center justify-center bg-pink-100 rounded-full hover:bg-pink-200 transition-colors text-pink-600 font-bold">FB</a>
+            <a href="https://booksy.com/pl-pl/280933" class="w-10 h-10 flex items-center justify-center bg-pink-100 rounded-full hover:bg-pink-200 transition-colors text-pink-600 font-bold">BK</a>
+        </div>
+        <p class="text-xs text-gray-400">&copy; 2024 Kreatywny Projekt Piękna. Wszystkie prawa zastrzeżone.</p>
+    </footer>
+
+    <!-- MODAL PO WYSŁANIU -->
+    <div id="successModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm">
+        <div class="glass-card bg-white p-8 max-w-sm text-center">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">✓</div>
+            <h2 class="text-2xl font-bold mb-4 sora-font">Dziękuje Gotowe!</h2>
+            <p class="text-gray-600 mb-6">Skontaktuje się z Tobą w ciągu 24h od wysłania zgłoszenia. Proszę zapisz mój numer tel. <br> <strong>504 143 193</strong>.</p>
+            <p class="font-bold text-pink-600">Do usłyszenia Kasia :)</p>
+            <a href="https://www.facebook.com/profile.php?id=61583990182773" class="inline-block mt-8 bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all transform hover:scale-105 sora-font uppercase tracking-wider">
+                ZAMKNIJ
+            </a>
+        </div>
+    </div>
+
+    <!-- POPUP POWIADOMIENIA (SOCIAL PROOF) -->
+    <div id="notification-popup" class="fixed bottom-6 left-6 max-w-[300px] w-full bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-pink-100 flex items-center gap-4">
+        <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center shrink-0">
+            <span class="text-white text-xl">📩</span>
+        </div>
+        <div>
+            <p id="notif-text" class="text-xs text-gray-800 font-medium leading-snug">
+                Ania ze Wrocławia zarezerwowała miejsce
+            </p>
+            <p class="text-[10px] text-gray-400 mt-1">Przed chwilą</p>
+        </div>
+    </div>
+
+    <!-- Audio Element dla powiadomienia -->
+    <audio id="notif-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2358/2358-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Obsługa FAQ
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        // Licznik metamorfoz przy przewijaniu
+        const counterEl = document.getElementById('counter');
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) {
+                let count = 0;
+                const timer = setInterval(() => {
+                    count += 3;
+                    if(count >= 145) {
+                        counterEl.innerText = "145+";
+                        clearInterval(timer);
+                    } else {
+                        counterEl.innerText = count;
+                    }
+                }, 30);
+                observer.unobserve(entries[0].target);
+            }
+        });
+        observer.observe(counterEl);
+
+        function showModal() { document.getElementById('successModal').classList.remove('hidden'); }
+        function closeModal() { document.getElementById('successModal').classList.add('hidden'); }
+
+        // Obsługa formularza
+        document.getElementById('leadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = {
+                date: new Date().toLocaleDateString('pl-PL'),
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value
+            };
+            try {
+                await fetch('https://connect.pabbly.com/workflow/sendwebhookdata/IjU3NjcwNTZmMDYzMTA0MzA1MjZmNTUzMDUxM2Ii_pc', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(formData),
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                if (window.fbq) fbq('track', 'Lead');
+                showModal();
+                e.target.reset();
+            } catch (err) {
+                showModal();
+            }
+        });
+
+        // LOGIKA POPUPU POWIADOMIEŃ
+        const names = ["Ania", "Basia", "Kasia", "Andzelika", "Manuela", "Grażyna", "Alicja", "Zuzanna", "Elwira", "Ela", "Ewa", "Ewelina", "Ada", "Żaneta", "Hanna", "Sara", "Weronika", "Gabriela"];
+        const cities = ["Wrocław Różanka (Psie pole)", "Wrocław Ołbin", "Wrocław Karłowice", "Wrocław Osiedle Tila", "Wrocław Stabłowice", "Jagodno"];
+        
+        let cityIndex = 0;
+        let isWroclawTurn = true;
+
+        function showNotification() {
+            const popup = document.getElementById('notification-popup');
+            const textEl = document.getElementById('notif-text');
+            const sound = document.getElementById('notif-sound');
+
+            // Losowanie imienia
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            
+            // Logika miejscowości (co druga to Wrocław)
+            let selectedCity;
+            if (isWroclawTurn) {
+                selectedCity = "Wrocław";
+            } else {
+                selectedCity = cities[cityIndex % cities.length];
+                cityIndex++;
+            }
+            isWroclawTurn = !isWroclawTurn;
+
+            // Aktualizacja tekstu
+            textEl.innerHTML = `${randomName} ze ${selectedCity} zarezerwowała miejsce`;
+
+            // Pokazanie popupu i dźwięk
+            popup.classList.add('show');
+            
+            const playPromise = sound.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Audio playback blocked by browser.");
+                });
+            }
+
+            // Ukrycie po 5 sekundach
+            setTimeout(() => {
+                popup.classList.remove('show');
+            }, 5000);
+        }
+
+        // Start pętli co 16 sekund
+        setInterval(showNotification, 16000);
+        
+        // Pierwsze wywołanie po 3 sekundach od wejścia na stronę
+        setTimeout(showNotification, 3000);
+
+    </script>
+</body>
+</html>
